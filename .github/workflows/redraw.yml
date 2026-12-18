@@ -1,0 +1,32 @@
+name: Redraw profile cards
+on:
+  schedule: [{ cron: '0 2 * * *' }]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  redraw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install fonttools brotli
+      # Live numbers include private contributions only when the token belongs to the user,
+      # so the redraw needs PROFILE_TOKEN (a classic PAT with repo scope) stored as a repo secret.
+      # Without it we keep the last committed numbers instead of overwriting them with public-only ones.
+      - name: Redraw cards
+        env:
+          GH_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+        run: |
+          if [ -n "$GH_TOKEN" ]; then
+            python draw.py
+          else
+            echo "::warning::PROFILE_TOKEN is not set — keeping the last committed numbers. Add a classic PAT with repo scope as PROFILE_TOKEN to refresh nightly."
+          fi
+          python build.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add img src
+          git diff --cached --quiet || (git commit -m "Redraw cards" && git push)
