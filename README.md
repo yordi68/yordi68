@@ -1,4 +1,4 @@
-<a href="https://yordanosyirgu.com"><img src="img/hero.svg" width="100%" alt="Hi, I'm Yordanos. AI automation engineer at Brownmine AI. I turn manual work into automated systems."></a>
+<a href="https://yordanosyirgu.com"><img src="img/hero.svg" width="100%" alt="Hi, I'm Yordanos. AI automation engineer at Brownmine AI. I build AI agents, harnesses and automation tools."></a>
 
 <p align="center">
   <a href="https://yordanosyirgu.com"><img src="img/btn-site.svg" height="40" alt="yordanosyirgu.com"></a>
