@@ -9,8 +9,8 @@
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <defs><pattern id="g" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#1e1e25"/></pattern></defs><rect width="368" height="244" rx="22" fill="#0e0e11"/><rect width="368" height="244" rx="22" fill="url(#g)"/><rect x=".5" y=".5" width="367" height="243" rx="21.5" fill="none" stroke="#26262d"/>
-<text x="34" y="52" class="m up" font-size="12.5" font-weight="600" fill="#fff500" letter-spacing=".5" style="animation-delay:.05s">05 · CLIENT WORK</text>
-<g class="up" style="animation-delay:0.42s"><rect x="242" y="34" width="92" height="32" rx="10" fill="#fff500"/><text x="288.0" y="54.5" class="m" font-size="13" font-weight="700" fill="#0e0e11" text-anchor="middle">Upwork →</text></g>
+<text x="34" y="52" class="m up" font-size="12.5" font-weight="600" fill="#2E9CDF" letter-spacing=".5" style="animation-delay:.05s">05 · CLIENT WORK</text>
+<g class="up" style="animation-delay:0.42s"><rect x="242" y="34" width="92" height="32" rx="10" fill="#2E9CDF"/><text x="288.0" y="54.5" class="m" font-size="13" font-weight="700" fill="#0e0e11" text-anchor="middle">Upwork →</text></g>
 <text x="34" y="108" class="s up" font-size="25" font-weight="800" letter-spacing="-.7" fill="#f1f1ec" style="animation-delay:.12s">Adavia</text>
 <text x="34" y="152" class="s up" font-size="15" fill="#b9b9c0" style="animation-delay:.22s">Family-tree builder: add family data,</text>
 <text x="34" y="173" class="s up" font-size="15" fill="#b9b9c0" style="animation-delay:.26s">render the tree with GSAP + JSON API.</text>

@@ -30,7 +30,9 @@ BODY = '#b9b9c0'
 SOFT = '#d9d9d4'
 MUTED = '#9d9da5'
 DIM = '#7f7f88'
-YELLOW = '#fff500'
+ACCENT = '#2E9CDF'  # sampled from the blue background of the headshot
+ACCENT_DARK = '#08283F'  # secondary text on accent tiles
+ACCENT_L = ['#12324A', '#1D5C86', '#2880B8', ACCENT]  # heatmap ramp, dark to accent
 
 E = lambda s: html.escape(str(s), quote=False)
 A = lambda s: html.escape(str(s), quote=True)
@@ -67,7 +69,7 @@ def chip(t, x, y, size=12.5, h=28, hot=False, delay=None, pad=12):
     cw = len(t) * size * 0.6 + pad * 2
     style = f' style="animation-delay:{delay}s"' if delay is not None else ''
     return (f'<g class="up"{style}><rect x="{x:.1f}" y="{y}" width="{cw:.1f}" height="{h}" rx="{h / 2:.1f}" '
-            f'fill="{TILE}" stroke="{YELLOW if hot else LINE2}"/>'
+            f'fill="{TILE}" stroke="{ACCENT if hot else LINE2}"/>'
             f'<text x="{x + pad:.1f}" y="{y + h / 2 + size * 0.35:.1f}" class="m" font-size="{size}" '
             f'fill="{CREAM}">{E(t)}</text></g>')
 
@@ -81,7 +83,7 @@ def chips_row(items, x, y, size=12.5, h=28, pad=12, gap=8):
 
 
 def pill(x, y, label, w=104, h=34, size=14, delay=.42):
-    return (f'<g class="up" style="animation-delay:{delay}s"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{YELLOW}"/>'
+    return (f'<g class="up" style="animation-delay:{delay}s"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{ACCENT}"/>'
             f'<text x="{x + w / 2:.1f}" y="{y + h / 2 + size * 0.35:.1f}" class="m" font-size="{size}" font-weight="700" '
             f'fill="{BG}" text-anchor="middle">{E(label)}</text></g>')
 
@@ -103,21 +105,21 @@ def draw_hero():
     for i, (t, hot) in enumerate(hero_chips):
         cw = len(t) * 8.4 + 30
         cs.append(f'<g class="up" style="animation-delay:{.45 + i * .08:.2f}s"><rect x="{x:.1f}" y="214" width="{cw:.0f}" height="36" rx="18" '
-                  f'fill="{TILE}" stroke="{YELLOW if hot else LINE2}"/><text x="{x + 15:.1f}" y="237" class="m" font-size="14" fill="{CREAM}">{E(t)}</text></g>')
+                  f'fill="{TILE}" stroke="{ACCENT if hot else LINE2}"/><text x="{x + 15:.1f}" y="237" class="m" font-size="14" fill="{CREAM}">{E(t)}</text></g>')
         x += cw + 12
     label = "Hi, I'm Yordanos. AI automation engineer at Brownmine AI. I turn manual work into automated systems."
     w('hero', head(1200, 300, label, css) + DOTS + card(1200, 300) + f'''
 <g class="up" transform="translate(54,72)">
-  <rect x="7" y="7" width="128" height="128" rx="32" fill="{YELLOW}" opacity=".16"/>
-  <rect width="128" height="128" rx="32" fill="{YELLOW}"/>
+  <rect x="7" y="7" width="128" height="128" rx="32" fill="{ACCENT}" opacity=".16"/>
+  <rect width="128" height="128" rx="32" fill="{ACCENT}"/>
   <text x="64" y="90" class="s" font-size="76" font-weight="800" letter-spacing="-5" fill="{BG}" text-anchor="middle">YY</text>
 </g>
 <text x="214" y="118" class="s up" font-size="68" font-weight="800" letter-spacing="-2.4" fill="{CREAM}" style="animation-delay:.1s">Hi, I'm</text>
-<rect x="422" y="60" width="338" height="76" rx="12" fill="{YELLOW}" class="up" style="animation-delay:.2s"/>
+<rect x="422" y="60" width="338" height="76" rx="12" fill="{ACCENT}" class="up" style="animation-delay:.2s"/>
 <text x="435" y="118" class="s up" font-size="68" font-weight="800" letter-spacing="-2.4" fill="{BG}" style="animation-delay:.2s">Yordanos</text>
 <text x="216" y="176" class="s up" font-size="23" fill="{BODY}" style="animation-delay:.3s">AI automation engineer at Brownmine AI. I turn manual work into automated systems.</text>
 {''.join(cs)}
-<g class="st"><g transform="rotate(-4 1040 69)"><rect x="930" y="44" width="222" height="50" rx="10" fill="{YELLOW}"/><text x="1041" y="75" class="m" font-size="18" font-weight="700" fill="{BG}" text-anchor="middle">{SITE}</text></g></g>
+<g class="st"><g transform="rotate(-4 1040 69)"><rect x="930" y="44" width="222" height="50" rx="10" fill="{ACCENT}"/><text x="1041" y="75" class="m" font-size="18" font-weight="700" fill="{BG}" text-anchor="middle">{SITE}</text></g></g>
 </svg>''')
 
 
@@ -127,7 +129,7 @@ def draw_buttons():
             ('btn-x', 'X', '@yordi_codes', 0), ('btn-email', 'Email', '', 0)]
     for name, label, sub, hot in defs:
         bw = int(len(label) * 10.2 + (len(sub) * 8.4 + 14 if sub else 0) + 44)
-        fg, bg, bd = (BG, YELLOW, YELLOW) if hot else (CREAM, TILE, LINE2)
+        fg, bg, bd = (BG, ACCENT, ACCENT) if hot else (CREAM, TILE, LINE2)
         tspan = f'<tspan font-weight="400" fill="{MUTED}" font-size="14" dx="14">{E(sub)}</tspan>' if sub else ''
         w(name, head(bw, 46, label) + f'''<rect x="1" y="1" width="{bw - 2}" height="44" rx="12" fill="{bg}" stroke="{bd}"/>
 <text x="22" y="29" class="m" font-size="17" font-weight="700" fill="{fg}">{E(label)}{tspan}</text>
@@ -155,8 +157,8 @@ def draw_stats(cal, weeks, today, fmt, stamp, bk, full, bd_day, bd_n):
     ts = []
     for i, (big, small, hot) in enumerate(tiles):
         x = 48 + i * 376
-        fg, sub, bg = (BG, '#3d3b12', YELLOW) if hot else (CREAM, MUTED, TILE)
-        ts.append(f'''<g class="up" style="animation-delay:{.15 + i * .1:.2f}s"><rect x="{x}" y="108" width="352" height="168" rx="16" fill="{bg}" stroke="{YELLOW if hot else LINE}"/>
+        fg, sub, bg = (BG, ACCENT_DARK, ACCENT) if hot else (CREAM, MUTED, TILE)
+        ts.append(f'''<g class="up" style="animation-delay:{.15 + i * .1:.2f}s"><rect x="{x}" y="108" width="352" height="168" rx="16" fill="{bg}" stroke="{ACCENT if hot else LINE}"/>
 <text x="{x + 22}" y="182" class="s" font-size="66" font-weight="800" letter-spacing="-2.4" fill="{fg}">{big}</text>
 <text x="{x + 22}" y="220" class="m" font-size="14" fill="{sub}">{E(small[0])}</text><text x="{x + 22}" y="242" class="m" font-size="14" fill="{sub}">{E(small[1])}</text></g>''')
     label = f"On GitHub: {tiles[0][0]} contributions in the last year, {tiles[1][0]} in my most productive month, {tiles[2][0]} as my record for a single day."
@@ -187,7 +189,7 @@ def draw_stack():
         x, y = 48 + col * (tw + gx), 108 + row * (th + gy)
         bx, by = x + 18, y + 24
         if slug == 'rag':
-            mark = (f'<rect x="{bx + 6}" y="{by + 6}" width="50" height="50" rx="13" fill="{YELLOW}"/>'
+            mark = (f'<rect x="{bx + 6}" y="{by + 6}" width="50" height="50" rx="13" fill="{ACCENT}"/>'
                     f'<text x="{bx + 31}" y="{by + 37}" class="m" font-size="14" font-weight="800" fill="{BG}" text-anchor="middle">RAG</text>')
         else:
             mark = logo(slug, bx + 12, by + 12, 38)
@@ -201,7 +203,7 @@ def draw_stack():
 </g>''')
     label = 'My daily stack: ' + ', '.join(it[1] for it in items) + '.'
     w('stack', head(W, H, label) + DOTS + card(W, H) + f'''
-<text x="48" y="72" class="s up" font-size="34" font-weight="800" letter-spacing="-1" fill="{CREAM}">My <tspan fill="{YELLOW}">daily stack</tspan></text>
+<text x="48" y="72" class="s up" font-size="34" font-weight="800" letter-spacing="-1" fill="{CREAM}">My <tspan fill="{ACCENT}">daily stack</tspan></text>
 <text x="1152" y="70" class="m up" font-size="14" fill="{DIM}" text-anchor="end">what I reach for every day</text>
 {''.join(tiles)}
 </svg>''')
@@ -217,7 +219,7 @@ def draw_heatmap(weeks, fmt):
         if not n:
             return '#17171c', '#3a3a42'
         lv = sum(n > c for c in cut)
-        return [('#3a380f', '#d8d39a'), ('#6e6a12', CREAM), ('#b8b20c', BG), (YELLOW, BG)][lv]
+        return [(ACCENT_L[0], '#A9CFE6'), (ACCENT_L[1], CREAM), (ACCENT_L[2], BG), (ACCENT_L[3], BG)][lv]
 
     cells, labels, seen = [], [], set()
     for ci, wk in enumerate(last):
@@ -231,12 +233,12 @@ def draw_heatmap(weeks, fmt):
             num = f'<text x="{x + 19:.1f}" y="{y + 24:.1f}" class="m" font-size="{12 if n < 100 else 11}" font-weight="600" fill="{fg}" text-anchor="middle">{n}</text>' if n else ''
             cells.append(f'<g class="pop" style="animation-delay:{ci * .025:.3f}s"><rect x="{x:.1f}" y="{y:.1f}" width="38" height="38" rx="7" fill="{bg}"/>{num}</g>')
     six = sum(n for wk in last for _, n in wk)
-    legend = ''.join(f'<rect x="{1000 + k * 22}" y="453" width="16" height="16" rx="4" fill="{c}"/>' for k, c in enumerate(['#17171c', '#3a380f', '#6e6a12', '#b8b20c', YELLOW]))
+    legend = ''.join(f'<rect x="{1000 + k * 22}" y="453" width="16" height="16" rx="4" fill="{c}"/>' for k, c in enumerate(['#17171c', ACCENT_L[0], ACCENT_L[1], ACCENT_L[2], ACCENT_L[3]]))
     css = ('.pop{transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.34,1.56,.64,1) both}'
            '@keyframes pop{from{opacity:0;transform:scale(.4)}}')
     label = f'{fmt(six)} contributions in the last 6 months, shown per day.'
     w('heatmap', head(1200, 490, label, css) + DOTS + card(1200, 490) + f'''
-<text x="48" y="72" class="s up" font-size="34" font-weight="800" letter-spacing="-1" fill="{YELLOW}">{fmt(six)}<tspan fill="{CREAM}" font-size="22" font-weight="600" letter-spacing="0" dx="10">contributions in the last 6 months</tspan></text>
+<text x="48" y="72" class="s up" font-size="34" font-weight="800" letter-spacing="-1" fill="{ACCENT}">{fmt(six)}<tspan fill="{CREAM}" font-size="22" font-weight="600" letter-spacing="0" dx="10">contributions in the last 6 months</tspan></text>
 {''.join(labels)}{''.join(cells)}
 <text x="48" y="466" class="m" font-size="14" fill="{DIM}">contributions per day</text>
 <text x="990" y="466" class="m" font-size="14" fill="{DIM}" text-anchor="end">less</text>{legend}<text x="1112" y="466" class="m" font-size="14" fill="{DIM}">more</text>
@@ -255,8 +257,8 @@ def draw_months(months, today, fmt, bk, full):
         y = 300 - h
         hot = k == bk
         tail = f'<text x="{x + 45:.1f}" y="346" class="m" font-size="12" fill="{DIM}" text-anchor="middle">so far</text>' if k == (today.year, today.month) else ''
-        bars.append(f'''<rect x="{x + 12:.1f}" y="{y:.1f}" width="66" height="{h:.1f}" rx="6" fill="{YELLOW if hot else '#2e2e36'}" class="bar" style="animation-delay:{.1 + i * .06:.2f}s"/>
-<text x="{x + 45:.1f}" y="{y - 10:.1f}" class="m up" font-size="14" font-weight="600" fill="{YELLOW if hot else SOFT}" text-anchor="middle" style="animation-delay:{.5 + i * .06:.2f}s">{fmt(n)}</text>
+        bars.append(f'''<rect x="{x + 12:.1f}" y="{y:.1f}" width="66" height="{h:.1f}" rx="6" fill="{ACCENT if hot else '#2e2e36'}" class="bar" style="animation-delay:{.1 + i * .06:.2f}s"/>
+<text x="{x + 45:.1f}" y="{y - 10:.1f}" class="m up" font-size="14" font-weight="600" fill="{ACCENT if hot else SOFT}" text-anchor="middle" style="animation-delay:{.5 + i * .06:.2f}s">{fmt(n)}</text>
 <text x="{x + 45:.1f}" y="326" class="m" font-size="14" fill="{MUTED}" text-anchor="middle">{dt.date(k[0], k[1], 1).strftime("%b")}</text>{tail}''')
     first = next((months[k] for k in keys if months[k]), 0)
     peak = full[bk]
@@ -264,7 +266,7 @@ def draw_months(months, today, fmt, bk, full):
            '@keyframes gr{from{transform:scaleY(0)}}')
     label = f'Contributions per month over the last 12 months, from {first} to {fmt(peak)}.'
     w('months', head(1200, 370, label, css) + DOTS + card(1200, 370) + f'''
-<text x="48" y="72" class="s up" font-size="34" font-weight="800" letter-spacing="-1" fill="{CREAM}">From {first} to <tspan fill="{YELLOW}">{fmt(peak)}</tspan> a month</text>
+<text x="48" y="72" class="s up" font-size="34" font-weight="800" letter-spacing="-1" fill="{CREAM}">From {first} to <tspan fill="{ACCENT}">{fmt(peak)}</tspan> a month</text>
 <line x1="48" y1="300.5" x2="1152" y2="300.5" stroke="{LINE}"/>
 {''.join(bars)}
 </svg>''')
@@ -285,21 +287,21 @@ def draw_terminal():
         if k == 'p' and i:
             y += 12
         d = .4 + i * .35
-        pc = YELLOW if p == '$' else DIM
+        pc = ACCENT if p == '$' else DIM
         tc = {'p': CREAM, 'b': CREAM, 'o': BODY, 'n': SOFT}[k]
         fw = '700' if k in 'pb' else '400'
         out.append(f'<g class="ty" style="animation-delay:{d:.2f}s">' + (f'<text x="64" y="{y}" class="m" font-size="18" font-weight="700" fill="{pc}">{E(p)}</text>' if p else '') +
                    f'<text x="{90 if p else 64}" y="{y}" class="m" font-size="18" font-weight="{fw}" fill="{tc}">{E(t)}</text></g>')
         y += 34
     H = y + 52
-    out.append(f'<g class="ty" style="animation-delay:{.4 + len(lines) * .35:.2f}s"><text x="64" y="{y + 12}" class="m" font-size="18" font-weight="700" fill="{YELLOW}">$</text><rect x="90" y="{y - 3}" width="11" height="20" fill="{YELLOW}" class="bl"/></g>')
+    out.append(f'<g class="ty" style="animation-delay:{.4 + len(lines) * .35:.2f}s"><text x="64" y="{y + 12}" class="m" font-size="18" font-weight="700" fill="{ACCENT}">$</text><rect x="90" y="{y - 3}" width="11" height="20" fill="{ACCENT}" class="bl"/></g>')
     css = ('.ty{animation:ty .5s steps(18) both}@keyframes ty{from{clip-path:inset(0 100% 0 0)}}'
            '.bl{animation:bl 1.1s steps(1) infinite}@keyframes bl{50%{opacity:0}}')
     label = ('whoami: Yordanos, AI automation engineer and Top Rated Upwork freelancer. I turn manual work into automated systems. '
              'Now: building AI automation at Brownmine AI, Top Rated on Upwork with 16 jobs and 1,290+ hours, going deeper into LangGraph and agentic workflows, open to AI engineering roles.')
     w('terminal', head(1200, H + 20, label, css) + DOTS + card(1200, H + 20) + f'''
 <rect x="24" y="24" width="1152" height="{H - 28}" rx="14" fill="{TERM}" stroke="{LINE}"/>
-<circle cx="50" cy="52" r="6" fill="#ff6b6b"/><circle cx="70" cy="52" r="6" fill="#3a3a42"/><circle cx="90" cy="52" r="6" fill="{YELLOW}"/>
+<circle cx="50" cy="52" r="6" fill="#ff6b6b"/><circle cx="70" cy="52" r="6" fill="#3a3a42"/><circle cx="90" cy="52" r="6" fill="{ACCENT}"/>
 <text x="600" y="57" class="m" font-size="14" fill="{DIM}" text-anchor="middle">yordanos@yordi68: ~</text>
 <line x1="24" y1="76" x2="1176" y2="76" stroke="{LINE}"/>
 {''.join(out)}
@@ -311,17 +313,17 @@ def draw_work_head():
     W, H = 1200, 132
     label = "Things I've built — open-source products and client systems."
     w('work-head', head(W, H, label) + DOTS + card(W, H) + f'''
-<text x="48" y="44" class="m up" font-size="14" font-weight="600" fill="{YELLOW}" letter-spacing=".5">SELECTED WORK · 05 PRODUCTS</text>
+<text x="48" y="44" class="m up" font-size="14" font-weight="600" fill="{ACCENT}" letter-spacing=".5">SELECTED WORK · 05 PRODUCTS</text>
 <text x="46" y="98" class="s up" font-size="44" font-weight="800" letter-spacing="-1.4" fill="{CREAM}" style="animation-delay:.1s">Things I've built</text>
 <text x="1152" y="58" class="m up" font-size="14" fill="{DIM}" text-anchor="end">open source + client work</text>
-<text x="1152" y="88" class="m up" font-size="15" font-weight="600" fill="{YELLOW}" text-anchor="end" style="animation-delay:.2s">{SITE} →</text>
+<text x="1152" y="88" class="m up" font-size="15" font-weight="600" fill="{ACCENT}" text-anchor="end" style="animation-delay:.2s">{SITE} →</text>
 </svg>''')
 
 
 def product_wide(name, idx, eyebrow, title, desc, tags, link_label, label):
     W, H = 580, 244
     w(name, head(W, H, label) + DOTS + card(W, H) + f'''
-<text x="48" y="54" class="m up" font-size="13" font-weight="600" fill="{YELLOW}" letter-spacing=".5" style="animation-delay:.05s">{E(eyebrow)}</text>
+<text x="48" y="54" class="m up" font-size="13" font-weight="600" fill="{ACCENT}" letter-spacing=".5" style="animation-delay:.05s">{E(eyebrow)}</text>
 {pill(428, 36, link_label, w=104, h=34, size=14)}
 <text x="48" y="106" class="s up" font-size="34" font-weight="800" letter-spacing="-1" fill="{CREAM}" style="animation-delay:.12s">{E(title)}</text>
 <text x="48" y="142" class="s up" font-size="17" fill="{BODY}" style="animation-delay:.2s">{E(desc[0])}</text>
@@ -338,7 +340,7 @@ def product_narrow(name, eyebrow, title, desc, tags, label, two_line_title=False
     else:
         title_svg = f'<text x="34" y="108" class="s up" font-size="25" font-weight="800" letter-spacing="-.7" fill="{CREAM}" style="animation-delay:.12s">{E(title[0])}</text>'
     w(name, head(W, H, label) + DOTS + card(W, H) + f'''
-<text x="34" y="52" class="m up" font-size="12.5" font-weight="600" fill="{YELLOW}" letter-spacing=".5" style="animation-delay:.05s">{E(eyebrow)}</text>
+<text x="34" y="52" class="m up" font-size="12.5" font-weight="600" fill="{ACCENT}" letter-spacing=".5" style="animation-delay:.05s">{E(eyebrow)}</text>
 {pill(242, 34, 'Upwork →', w=92, h=32, size=13)}
 {title_svg}
 <text x="34" y="152" class="s up" font-size="15" fill="{BODY}" style="animation-delay:.22s">{E(desc[0])}</text>
